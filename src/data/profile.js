@@ -1,0 +1,89 @@
+import heroPortraitImg from '../assets/me/image_7ee6a3.jpg';
+
+const RESUME_URL = `${import.meta.env.BASE_URL}Kenji_Resume.pdf`;
+
+export const profile = {
+  name: 'Dirk Kenji Balili',
+  shortName: 'Kenji',
+  brandMark: 'k',
+  brandSubtitle: 'PERSONAL PORTFOLIO',
+  producerLabel: 'A Kenji Balili Production',
+  heroHeadline: 'Website Portfolio',
+  heroSubtitle:
+    'Crafting captivating digital experiences through engineering and design. Software developer & product builder specializing in intelligent interfaces and scalable architectures.',
+  heroPortrait: heroPortraitImg,
+  heroPortraitAlt: 'Dirk Kenji Balili mirror portrait',
+  heroStats: [
+    { value: '15+', label: 'Projects Built' },
+    { value: '3+', label: 'Hackathons' },
+    { value: '1.15', label: 'CIT–U GPA' },
+  ],
+  heroBadges: [
+    { icon: 'sparkles', variant: 'cyan', position: 'top-left', label: 'React & UI/UX' },
+    { icon: 'terminal', variant: 'amber', position: 'middle-right', label: 'Python & Systems' },
+    { icon: 'layers', variant: 'purple', position: 'bottom-left', label: 'Product Design' },
+  ],
+  email: 'dirkkenjibalili27@gmail.com',
+  phone: '09562908527',
+  phoneUrl: 'tel:+639562908527',
+  telegramUrl: 'https://t.me/dkenjjj',
+  location: 'Cebu City, Philippines',
+  school: 'Cebu Institute of Technology – University',
+  degree: 'BS Information Technology',
+  graduation: 'Expected May 2028',
+  introduction:
+    'I’m an Information Technology student at CIT–U, building software projects and contributing to student communities.',
+  aboutBio:
+    'I am Dirk Kenji Balili, a BSIT Student passionate about life and the things I enjoy. I am endlessly intrigued by building things and pushing the boundaries of what I can create. Outside of coding, I usually enjoy playing guitar, watching movies, and listening to music. Despite being naturally introverted, I want to expose myself to the outside world to see what I am capable of and contribute to things that matter. I truly enjoy building myself up and will keep trying, despite any obstacles, to succeed.',
+  funFacts: [
+    {
+      number: '01.',
+      text: 'I enjoy playing guitar, gaming, watching movies, reading books, listening to music, and traveling.',
+    },
+    {
+      number: '02.',
+      text: "Currently enjoying Django, Python, and React. I'm also actively exploring AI with Gemini, Astra, and GPT-3.",
+    },
+    {
+      number: '03.',
+      text: "I get cold easily (hence the jackets!), fall asleep fast but wake up just as quickly, and I'm soft-spoken with a soft spot for others—including AI, so I always say 'please' and 'thank you'. I can get distracted, but I always find my way back into focus.",
+    },
+  ],
+  aboutHighlights: [
+    'CIT–U Academic Achiever',
+    'Dean’s Lister 2025–2026',
+    'Hackathon Builder',
+  ],
+  contactSubtitle:
+    'Available for software engineering internships, technical collaborations, and student community initiatives.',
+  resumeUrl: RESUME_URL,
+  resumeFilename: 'Kenji_Resume.pdf',
+};
+
+// Optional fallback portrait slots retained for ProfileCardStack compatibility.
+export const heroPhotos = [
+  { id: 'portrait-one', src: '', alt: '', objectPosition: 'center' },
+  { id: 'portrait-two', src: '', alt: '', objectPosition: 'center' },
+  { id: 'portrait-three', src: '', alt: '', objectPosition: 'center' },
+];
+
+export const recognition = [
+  'Parangal 2025 Academic Achiever',
+  "Dean's Lister (2025-2026)",
+  'College of Computer Studies Honor Roll',
+];
+
+export const socialLinks = [
+  { platform: 'GitHub', label: 'Kenji on GitHub', url: 'https://github.com/kenj-1', icon: 'github' },
+  {
+    platform: 'LinkedIn',
+    label: 'Kenji on LinkedIn',
+    url: 'https://www.linkedin.com/in/dirk-kenji-balili-1a74873ab/',
+    icon: 'linkedin',
+  },
+  { platform: 'Telegram', label: 'Message Kenji on Telegram', url: profile.telegramUrl, icon: 'telegram' },
+  { platform: 'Instagram', label: 'Kenji on Instagram', url: 'https://www.instagram.com/okdirkyy/', icon: 'instagram' },
+  { platform: 'Facebook', label: 'Kenji on Facebook', url: 'https://web.facebook.com/coachkrid/', icon: 'facebook' },
+  { platform: 'Email', label: 'Email Kenji', url: `mailto:${profile.email}`, icon: 'mail' },
+  { platform: 'Phone', label: 'Call Kenji', url: profile.phoneUrl, icon: 'phone' },
+];
