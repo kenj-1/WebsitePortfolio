@@ -5190,3 +5190,352 @@ button[disabled].tech-drawer-btn {
 :root[data-effects='off'] .liquid-physics-canvas {
   display: none !important;
 }
+
+
+/* Smart Hybrid Live Preview Cards (Desktop Portal) ------------------------ */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .social-links__tooltip {
+    display: none !important;
+  }
+}
+
+.link-preview-card {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: rgba(14, 17, 30, 0.92);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-radius: 16px;
+  border: 1px solid rgba(217, 119, 87, 0.34);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    0 18px 44px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  color: #f4f5fb;
+  font-family: var(--font-body);
+}
+
+.link-preview__accent-bar {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--preview-accent, #D97757) 0%,
+    rgba(217, 119, 87, 0.55) 65%,
+    transparent 100%
+  );
+  opacity: 0.92;
+}
+
+.link-preview__body,
+.link-preview__gh-body {
+  padding: 0.78rem 0.9rem 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.link-preview__cover {
+  width: 100%;
+  height: 92px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.link-preview__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.link-preview__gh-head,
+.link-preview__social-head,
+.link-preview__contact-head {
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  min-width: 0;
+}
+
+.link-preview__gh-repo-head {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: #f8fafc;
+  min-width: 0;
+}
+
+.link-preview__repo-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-preview__avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+}
+
+.link-preview__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: block;
+  flex-shrink: 0;
+}
+
+.link-preview__avatar-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border: 1.5px solid rgba(14, 17, 30, 0.96);
+}
+
+.link-preview__gh-identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.link-preview__gh-identity strong,
+.link-preview__title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-preview__gh-identity span {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+.link-preview__corner-icon {
+  color: rgba(255, 255, 255, 0.55);
+  flex-shrink: 0;
+}
+
+.link-preview__desc {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.78);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.link-preview__meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.52rem;
+  font-size: 0.69rem;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.link-preview__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.link-preview__lang-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 600;
+}
+
+.link-preview__lang-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.link-preview__contact-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(217, 119, 87, 0.16);
+  border: 1px solid rgba(217, 119, 87, 0.38);
+  color: #f4a285;
+}
+
+.link-preview__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f09574;
+  margin-top: 0.08rem;
+}
+
+/* Mode 1: Live PDF Preview */
+.link-preview__pdf-stage {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  background: #101424;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.link-preview__pdf-frame {
+  width: 100%;
+  height: 220px;
+  border: 0;
+  pointer-events: none;
+  background: #ffffff;
+  display: block;
+}
+
+.link-preview__pdf-fallback {
+  height: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(217, 119, 87, 0.16), transparent 65%),
+    rgba(14, 17, 30, 0.96);
+}
+
+.link-preview__pdf-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(217, 119, 87, 0.14);
+  border: 1px solid rgba(217, 119, 87, 0.35);
+  color: #f09574;
+}
+
+.link-preview__pdf-fallback strong {
+  font-size: 0.78rem;
+  color: #ffffff;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-preview__pdf-fallback span:last-child {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.link-preview__pdf-footer {
+  padding: 0.56rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.link-preview__pdf-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-preview__pdf-hint {
+  font-size: 0.66rem;
+  color: #f09574;
+  font-weight: 600;
+}
+
+/* Mode 3: Live Figma Prototype Preview */
+.link-preview__figma-stage {
+  position: relative;
+  width: 100%;
+  height: 148px;
+  overflow: hidden;
+  background: #131626;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.link-preview__figma-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.link-preview__figma-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+.link-preview__figma-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.22rem 0.52rem;
+  border-radius: 9999px;
+  background: rgba(14, 17, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #ffffff;
+}

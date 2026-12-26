@@ -15,6 +15,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import Arrow from './Arrow';
+import LinkPreview from './LinkPreview';
 import Skeleton from './Skeleton';
 import TiltCard from './TiltCard';
 
@@ -389,29 +390,47 @@ export function ProjectActionButtons({ project }) {
   return (
     <div className="tech-context-action-wrap">
       {hasDemo && (
-        <a
+        <LinkPreview
+          variant="figma"
           href={project.demoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="tech-drawer-btn"
-          aria-label={`${project.demoLabel || 'View Figma Prototype'} for ${project.name}`}
+          title={project.name}
+          subtitle={project.summary}
+          image={project.image}
+          ctaHint="Interactive Prototype • Click to open"
         >
-          <span>{project.demoLabel || 'View Figma Prototype'}</span>
-          <ExternalLink size={13} aria-hidden="true" />
-        </a>
+          <a
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tech-drawer-btn"
+            aria-label={`${project.demoLabel || 'View Figma Prototype'} for ${project.name}`}
+          >
+            <span>{project.demoLabel || 'View Figma Prototype'}</span>
+            <ExternalLink size={13} aria-hidden="true" />
+          </a>
+        </LinkPreview>
       )}
       {hasRepo && (
-        <a
+        <LinkPreview
+          variant="github"
           href={project.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="tech-drawer-btn"
-          aria-label={`${project.repoLabel || 'View GitHub Repo'} for ${project.name}`}
+          title={project.name}
+          subtitle={project.summary}
+          image={project.image}
+          ctaHint="Open Repository"
         >
-          <Github size={13} aria-hidden="true" />
-          <span>{project.repoLabel || 'View GitHub Repo'}</span>
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </a>
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tech-drawer-btn"
+            aria-label={`${project.repoLabel || 'View GitHub Repo'} for ${project.name}`}
+          >
+            <Github size={13} aria-hidden="true" />
+            <span>{project.repoLabel || 'View GitHub Repo'}</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </LinkPreview>
       )}
     </div>
   );
