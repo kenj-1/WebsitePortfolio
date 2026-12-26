@@ -3,7 +3,7 @@ import heroPortraitImg from '../assets/me/image_7ee6a3.jpg';
 // Single resume config — bump `version` after regenerating `public/Kenji_Resume.pdf`
 // from `docs/resume/Balili_Resume.docx` to bust browser & Vercel caches.
 export const resume = {
-  fileName: 'Kenji_Resume.pdf',
+  fileName: 'Balili_Resume.pdf',
   downloadName: 'Dirk_Kenji_Balili_Resume.pdf',
   version: '2026-12-26',
 };
