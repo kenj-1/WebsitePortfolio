@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
  * `src/utils/assetScanner.js`, reading exclusively from `src/assets/`.
  */
 export default defineConfig({
+  base: '/',
   plugins: [react(), tailwindcss()],
   server: { allowedHosts: ['terminal.local'] },
   build: {

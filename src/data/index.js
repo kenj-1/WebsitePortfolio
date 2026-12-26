@@ -22,7 +22,7 @@ import {
   workspaceLogoUrl,
 } from '../utils/assetScanner';
 
-export { profile, heroPhotos, recognition, socialLinks } from './profile';
+export { profile, resume, heroPhotos, recognition, socialLinks } from './profile';
 export { journeyMilestones };
 export {
   projects as baselineProjects,

@@ -40,8 +40,8 @@ export default function ContactSection({
                   </a>
                   <a
                     className="resume-download-btn"
-                    href={profile.resumeUrl}
-                    download={profile.resumeFilename}
+                    href={profile.resume.url}
+                    download={profile.resume.downloadName}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Download Kenji's Resume (PDF)"

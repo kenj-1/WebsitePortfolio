@@ -1,6 +1,14 @@
 import heroPortraitImg from '../assets/me/image_7ee6a3.jpg';
 
-const RESUME_URL = `${import.meta.env.BASE_URL}Kenji_Resume.pdf`;
+// Single resume config — bump `version` after regenerating `public/Kenji_Resume.pdf`
+// from `docs/resume/Balili_Resume.docx` to bust browser & Vercel caches.
+export const resume = {
+  fileName: 'Kenji_Resume.pdf',
+  downloadName: 'Dirk_Kenji_Balili_Resume.pdf',
+  version: '2026-12-26',
+};
+
+const RESUME_URL = `${import.meta.env.BASE_URL}${resume.fileName}?v=${encodeURIComponent(resume.version)}`;
 
 export const profile = {
   name: 'Dirk Kenji Balili',
@@ -56,8 +64,12 @@ export const profile = {
   ],
   contactSubtitle:
     'Available for software engineering internships, technical collaborations, and student community initiatives.',
+  resume: {
+    ...resume,
+    url: RESUME_URL,
+  },
   resumeUrl: RESUME_URL,
-  resumeFilename: 'Kenji_Resume.pdf',
+  resumeFilename: resume.downloadName,
 };
 
 // Optional fallback portrait slots retained for ProfileCardStack compatibility.
