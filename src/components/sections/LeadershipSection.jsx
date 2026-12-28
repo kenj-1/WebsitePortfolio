@@ -51,14 +51,16 @@ export default function LeadershipSection({
                         <img
                           src={entry.orgLogo}
                           alt={entry.organization || ''}
-                          width="48"
-                          height="48"
+                          width="42"
+                          height="42"
                           loading="lazy"
                         />
                       </span>
                     )}
-                    <span className="leadership-card__badge">{entry.badge || entry.category}</span>
-                    <span className="leadership-card__period">{entry.period}</span>
+                    <div className="leadership-card__meta-stack">
+                      <span className="leadership-card__badge">{entry.badge || entry.category}</span>
+                      <span className="leadership-card__period">{entry.period}</span>
+                    </div>
                   </div>
                   <h3 className="leadership-card__role">{entry.role}</h3>
                   <h4 className="leadership-card__title">{entry.title}</h4>

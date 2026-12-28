@@ -311,7 +311,7 @@ export default function ProjectDialog({ project, onClose, effectsEnabled = true,
             <span className="period">.</span>
           </h2>
           <p className="dialog-lead">{project.description}</p>
-          {(project.context || project.role || project.organizer || project.team || project.sourceFolder) && (
+          {(project.context || project.role || project.organizer || project.team) && (
             <div className="dialog-meta">
               {project.context && (
                 <div>
@@ -331,10 +331,10 @@ export default function ProjectDialog({ project, onClose, effectsEnabled = true,
                   <strong>{project.team}</strong>
                 </div>
               )}
-              {project.sourceFolder && (
+              {project.organizer && project.organizer !== project.context && (
                 <div>
-                  <span>Local Source</span>
-                  <code>{project.sourceFolder}</code>
+                  <span>Organizer</span>
+                  <strong>{project.organizer}</strong>
                 </div>
               )}
             </div>

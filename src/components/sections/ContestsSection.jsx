@@ -1,4 +1,3 @@
-import { FolderGit2 } from 'lucide-react';
 import { portfolioContests } from '../../data';
 import { normalizeCardItem } from '../../utils/assetScanner';
 import { ScrollReveal } from '../layout/ScrollReveal';
@@ -24,26 +23,18 @@ export default function ContestsSection({
       aria-labelledby="hackathons-title"
     >
       <div className="container">
-        <div className="hackathons-header-row">
-          <div className="section-header">
-            <ScrollReveal delay={0}>
-              <span className="section-micro-label">{microLabel}</span>
-              <h2 id="hackathons-title" className="section-heading">
-                {title}
-              </h2>
-            </ScrollReveal>
-            <ScrollReveal delay={0.12}>
-              <p className="section-subtitle">
-                Rapid-prototyped competition builds, civic healthtech solutions, and logistics automation challenges.
-              </p>
-            </ScrollReveal>
-          </div>
-          <div className="scan-manifest-pill" aria-label="Local asset scanner summary">
-            <FolderGit2 size={15} aria-hidden="true" />
-            <span>
-              Scanned <strong>{normalized.length}</strong> competition builds
-            </span>
-          </div>
+        <div className="section-header">
+          <ScrollReveal delay={0}>
+            <span className="section-micro-label">{microLabel}</span>
+            <h2 id="hackathons-title" className="section-heading">
+              {title}
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={0.12}>
+            <p className="section-subtitle">
+              Rapid-prototyped competition builds, civic healthtech solutions, and logistics automation challenges.
+            </p>
+          </ScrollReveal>
         </div>
 
         <div className="projects-grid hackathons-grid">

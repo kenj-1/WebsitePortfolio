@@ -477,7 +477,7 @@ export default function ProjectCard({
             {galleryCount > 1 ? (
               <>
                 <Images size={12} aria-hidden="true" />
-                <span>{galleryCount} artifacts</span>
+                <span>{galleryCount} previews</span>
               </>
             ) : (
               'Project preview'

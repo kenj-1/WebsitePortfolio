@@ -49,7 +49,7 @@ export default function AboutMeGallery({
       <div className={`about-me-gallery about-me-gallery--empty ${className}`}>
         <div className="about-me-placeholder">
           <Images size={32} aria-hidden="true" />
-          <span>Photos from assets/me will appear here</span>
+          <span>Photo gallery</span>
         </div>
       </div>
     );

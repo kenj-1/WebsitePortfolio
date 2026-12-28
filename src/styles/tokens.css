@@ -52,9 +52,9 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-20: 5rem;
-  --section-space: clamp(6rem, 5rem + 5vw, 10rem);
-  --container: 74rem;
-  --gutter: clamp(1.25rem, 1rem + 2vw, 3rem);
+  --section-space: clamp(4.25rem, 3.25rem + 4.5vw, 8.75rem);
+  --container: 77.5rem; /* 1240px */
+  --gutter: clamp(12px, 2.5vw, 32px);
 
   /* Radii */
   --radius-sm: 0.5rem;

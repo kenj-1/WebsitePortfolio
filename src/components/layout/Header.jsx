@@ -18,7 +18,13 @@ export default function Header({
   const toggleRef = useRef(null);
   const groupRef = useRef(null);
   const itemRefs = useRef([]);
-  const [gliderStyle, setGliderStyle] = useState({ width: 0, offsetLeft: 0, ready: false });
+  const hasMeasuredRef = useRef(false);
+  const [gliderStyle, setGliderStyle] = useState({
+    width: 0,
+    offsetLeft: 0,
+    ready: false,
+    animate: false,
+  });
 
   const links = navSections.map(section => ({
     id: section.id,
@@ -36,39 +42,66 @@ export default function Header({
   };
 
   useLayoutEffect(() => {
-    const updateGlider = () => {
+    const updateGlider = (allowAnimate = hasMeasuredRef.current) => {
       const groupEl = groupRef.current;
       const activeEl = itemRefs.current[activeIndex];
       if (!groupEl || !activeEl) return;
 
-      const groupRect = groupEl.getBoundingClientRect();
-      const activeRect = activeEl.getBoundingClientRect();
+      const activeWidth = activeEl.offsetWidth;
+      if (activeWidth === 0) return;
 
-      if (activeRect.width === 0) return;
+      const activeOffsetLeft = activeEl.offsetLeft;
+      const shouldAnimate = Boolean(allowAnimate && hasMeasuredRef.current);
+      hasMeasuredRef.current = true;
 
-      const activeWidth = Math.round(activeRect.width);
-      const activeOffsetLeft = Math.round(activeRect.left - groupRect.left);
-
-      setGliderStyle({
-        width: activeWidth,
-        offsetLeft: activeOffsetLeft,
-        ready: true,
+      setGliderStyle(prev => {
+        if (
+          prev.ready &&
+          prev.width === activeWidth &&
+          prev.offsetLeft === activeOffsetLeft &&
+          prev.animate === shouldAnimate
+        ) {
+          return prev;
+        }
+        return {
+          width: activeWidth,
+          offsetLeft: activeOffsetLeft,
+          ready: true,
+          animate: shouldAnimate,
+        };
       });
     };
 
-    updateGlider();
-    const rafId = requestAnimationFrame(updateGlider);
-    const timer = setTimeout(updateGlider, 50);
+    updateGlider(hasMeasuredRef.current);
+    const rafId = requestAnimationFrame(() => updateGlider(hasMeasuredRef.current));
+    const timer = setTimeout(() => updateGlider(hasMeasuredRef.current), 60);
 
     if (document.fonts?.ready) {
-      document.fonts.ready.then(updateGlider).catch(() => {});
+      document.fonts.ready.then(() => updateGlider(false)).catch(() => {});
     }
 
-    window.addEventListener('resize', updateGlider);
+    const onResize = () => updateGlider(false);
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            updateGlider(false);
+          })
+        : null;
+
+    if (resizeObserver) {
+      if (groupRef.current) resizeObserver.observe(groupRef.current);
+      itemRefs.current.forEach(el => {
+        if (el) resizeObserver.observe(el);
+      });
+    }
+
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       cancelAnimationFrame(rafId);
       clearTimeout(timer);
-      window.removeEventListener('resize', updateGlider);
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', onResize);
     };
   }, [activeIndex, links.length]);
 
@@ -96,6 +129,7 @@ export default function Header({
         >
           <div
             className="glass-glider"
+            data-animate={gliderStyle.animate ? 'true' : 'false'}
             style={{
               width: `${gliderStyle.width}px`,
               transform: `translateX(${gliderStyle.offsetLeft}px)`,
