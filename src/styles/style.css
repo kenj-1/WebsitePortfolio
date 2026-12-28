@@ -4136,8 +4136,9 @@ button[disabled].tech-drawer-btn {
 
 /* Project Details Dialog -------------------------------------------------- */
 .project-dialog {
-  width: min(60rem, calc(100% - 1.75rem));
-  max-height: min(90dvh, 54rem);
+  width: min(64rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: min(85dvh, 85vh);
   margin: auto;
   inset: 0;
   padding: 0;
@@ -4146,7 +4147,12 @@ button[disabled].tech-drawer-btn {
   background-color: var(--surface);
   color: var(--foreground);
   box-shadow: var(--shadow-lg);
-  overflow: auto;
+  overflow: hidden;
+}
+
+.project-dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .project-dialog::backdrop {
@@ -4157,26 +4163,36 @@ button[disabled].tech-drawer-btn {
 
 .dialog-inner {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   position: relative;
+  width: 100%;
+  max-height: min(85dvh, 85vh);
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
 }
 
 .dialog-close {
-  position: sticky;
-  z-index: 6;
-  top: var(--space-3);
-  float: right;
-  margin: var(--space-3) var(--space-3) -3.5rem auto;
-  grid-column: 1 / -1;
-  grid-row: 1;
-  width: 2.75rem;
-  height: 2.75rem;
+  position: absolute;
+  z-index: 12;
+  top: 16px;
+  right: 16px;
+  width: 2.5rem;
+  height: 2.5rem;
   border: 1px solid var(--border-control);
   border-radius: 50%;
-  background-color: var(--surface);
+  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   color: var(--foreground);
   display: grid;
   place-items: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
 }
 
 .dialog-close:hover {
@@ -4189,40 +4205,183 @@ button[disabled].tech-drawer-btn {
   position: relative;
   grid-column: 1;
   grid-row: 1;
-  min-height: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
   background-color: var(--surface-raised);
   border-right: 1px solid var(--border-subtle);
 }
 
 .dialog-visual__stage {
   position: relative;
-  flex: 1 1 auto;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 400px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(8, 10, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
-  min-height: 18rem;
-  max-height: 23rem;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='light'] .dialog-visual__stage {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.dialog-stage__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.dialog-stage__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) brightness(0.35) saturate(1.15);
+  transform: scale(1.12);
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-theme='light'] .dialog-stage__backdrop {
+  filter: blur(28px) brightness(0.85) opacity(0.35);
+}
+
+.dialog-stage__img {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.dialog-stage__img.is-ready {
+  opacity: 1;
 }
 
 .dialog-visual .project-visual {
   width: 100%;
   height: 100%;
-  min-height: 18rem;
+  min-height: 0;
   aspect-ratio: auto;
 }
 
-.dialog-visual .visual-photo .project-image-media img {
-  object-fit: contain;
-  object-position: center;
-  padding: var(--space-3);
-  background-color: var(--surface-raised);
+.dialog-stage__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 13, 26, 0.66);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.dialog-stage__nav:hover {
+  background: rgba(217, 119, 87, 0.88);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.dialog-stage__nav:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.dialog-stage__nav--prev {
+  left: 10px;
+}
+
+.dialog-stage__nav--next {
+  right: 10px;
+}
+
+.dialog-stage__counter {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  padding: 0.24rem 0.58rem;
+  border-radius: 9999px;
+  background: rgba(10, 13, 26, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  pointer-events: none;
 }
 
 .dialog-content {
   grid-column: 2;
   grid-row: 1;
-  padding: var(--space-10) var(--space-8) var(--space-8);
+  padding: 28px 60px 28px 28px;
   min-width: 0;
+  min-height: 0;
+  max-height: min(85dvh, 85vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+:root[data-theme='light'] .dialog-content {
+  scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
+}
+
+.dialog-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dialog-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dialog-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+
+.dialog-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 119, 87, 0.55);
+}
+
+.dialog-content__meta {
+  padding-right: 4px;
 }
 
 .dialog-content h2 {
@@ -4499,26 +4658,44 @@ button[disabled].tech-drawer-btn {
     grid-template-columns: 1fr;
     gap: var(--space-3);
   }
+}
+
+@media (max-width: 899px) {
+  .project-dialog {
+    width: calc(100vw - 1.25rem);
+    max-width: calc(100vw - 1.25rem);
+    max-height: 88dvh;
+    overflow-y: auto;
+  }
   .dialog-inner {
-    display: block;
+    grid-template-columns: 1fr;
+    max-height: none;
+    overflow: visible;
   }
   .dialog-visual {
+    grid-column: 1;
+    grid-row: auto;
     border-right: 0;
     border-bottom: 1px solid var(--border-subtle);
+    padding: 56px 18px 18px;
   }
-  .dialog-visual .project-visual {
-    height: auto;
-    min-height: 14rem;
-    aspect-ratio: 16 / 10;
+  .dialog-visual__stage {
+    max-height: 320px;
   }
   .dialog-close {
     position: absolute;
-    right: var(--space-3);
-    top: var(--space-3);
-    margin: 0;
+    right: 12px;
+    top: 12px;
   }
   .dialog-content {
-    padding: var(--space-6) var(--space-5);
+    grid-column: 1;
+    grid-row: auto;
+    max-height: none;
+    overflow-y: visible;
+    padding: 22px 20px 26px;
+  }
+  .dialog-content__meta {
+    padding-right: 0;
   }
 }
 
@@ -4779,56 +4956,88 @@ button[disabled].tech-drawer-btn {
 
 /* Interactive Multi-Artifact Gallery inside ProjectDialog */
 .dialog-gallery {
-  padding: var(--space-4);
-  border-top: 1px solid var(--border-subtle);
-  background-color: color-mix(in srgb, var(--surface-raised) 65%, var(--surface));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
 }
 
 .dialog-gallery__thumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  max-width: 100%;
+  min-width: 0;
+  gap: 10px;
+}
+
+.dialog-gallery__thumbs[data-count='4'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.dialog-gallery__thumbs[data-count='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dialog-gallery__thumbs[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .dialog-gallery__thumb {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0.3rem 0.65rem 0.3rem 0.3rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--surface);
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 600;
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 10, 22, 0.72);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.55;
   transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard);
+    opacity 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+:root[data-theme='light'] .dialog-gallery__thumb {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.05);
 }
 
 .dialog-gallery__thumb img {
-  width: 2.5rem;
-  height: 1.75rem;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: calc(var(--radius-sm) - 2px);
+  object-position: top center;
+  border-radius: 6px;
 }
 
 .dialog-gallery__thumb:hover {
-  border-color: var(--border-control);
-  color: var(--foreground);
+  opacity: 0.9;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+:root[data-theme='light'] .dialog-gallery__thumb:hover {
+  border-color: rgba(15, 23, 42, 0.35);
 }
 
 .dialog-gallery__thumb.is-selected {
-  border-color: var(--primary);
-  background-color: color-mix(in srgb, var(--primary) 14%, var(--surface));
-  color: var(--foreground);
+  border: 2px solid #D97757;
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.18);
 }
 
 .dialog-gallery__caption {
-  margin: var(--space-2) 0 0;
-  font-size: 0.8125rem;
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
   color: var(--muted-foreground);
+  text-align: center;
 }
 
 /* 3D Liquid Metal Hero Logo Stage & Live Shader Tuner --------------------- */
